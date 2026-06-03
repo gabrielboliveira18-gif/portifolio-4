@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h4>ATIVIDADE 4</h4>
+        
+         <h3>Conversão de Temperatura</h3>
+         <label for="celsius">Celsius (°C):</label>
+         <input type="texto" id="celsius" oninput="converter('celsius')">
+         <label for="fahrenheit">Fahrenheit (°F):</label>
+         <input type="texto" id="fahrenheit" oninput="converter('fahrenheit')">
+
+    <script>
+        function converter(origem) {
+            const inputCelsius = document.getElementById('celsius');
+            const inputFahrenheit = document.getElementById('fahrenheit');
+
+            if (origem === 'celsius') {
+                const c = parseFloat(inputCelsius.value);
+                if (isNaN(c)) {
+                    inputFahrenheit.value = '';
+                } else {
+                    inputFahrenheit.value = (c * 9/5 + 32).toFixed(2);
+                }
+            } else {
+                const f = parseFloat(inputFahrenheit.value);
+                if (isNaN(f)) {
+                    inputCelsius.value = '';
+                } else {
+                    inputCelsius.value = ((f - 32) * 5/9).toFixed(2);
+                }
+            }
+        }
+    </script>
+</body>
+</html>
